@@ -111,6 +111,53 @@
     reveals.forEach(function (el) { io.observe(el); });
   }
 
+  /* ---------- Case studies card: fade through the projects ---------- */
+  doc.querySelectorAll("[data-slides]").forEach(function (box) {
+    if (reduce) return;
+    var imgs = Array.prototype.slice.call(box.querySelectorAll("img"));
+    var chips = Array.prototype.slice.call(box.parentNode.querySelectorAll(".chip"));
+    var HOLD = 3600, FADE = 1150;
+    var cur = 0, timer = null, seen = !("IntersectionObserver" in window);
+    var mark = function () { chips.forEach(function (c, i) { c.classList.toggle("is-on", i === cur); }); };
+    /* Pictures load one at a time, just before they are needed */
+    var load = function (i) {
+      var im = imgs[i];
+      if (im.dataset.src) { im.src = im.dataset.src; im.removeAttribute("data-src"); }
+      return im;
+    };
+    var show = function () {
+      timer = null;
+      var next = (cur + 1) % imgs.length;
+      var im = load(next);
+      if (!im.complete) { plan(400); return; }
+      if (!im.naturalWidth) { imgs.splice(next, 1); chips.splice(next, 1); if (next < cur) cur--; plan(0); return; }
+      var old = imgs[cur];
+      old.classList.add("was-on");
+      old.classList.remove("is-on");
+      im.classList.add("is-on");
+      setTimeout(function () { old.classList.remove("was-on"); }, FADE);
+      cur = next;
+      mark();
+      load((cur + 1) % imgs.length);
+      plan(HOLD);
+    };
+    var plan = function (ms) {
+      clearTimeout(timer);
+      timer = seen && !doc.hidden && imgs.length > 1 ? setTimeout(show, ms) : null;
+    };
+    var begin = function () {
+      mark();
+      load(1);
+      if (seen) { plan(HOLD); return; }
+      new IntersectionObserver(function (e) {
+        seen = e[e.length - 1].isIntersecting;
+        plan(HOLD);
+      }, { threshold: 0.2 }).observe(box);
+    };
+    doc.addEventListener("visibilitychange", function () { plan(HOLD); });
+    if (doc.readyState === "complete") begin(); else window.addEventListener("load", begin);
+  });
+
   /* ---------- Live local clock (Medan, GMT+7) ---------- */
   var clocks = doc.querySelectorAll("[data-clock]");
   if (clocks.length) {
@@ -231,6 +278,12 @@
     wrap.addEventListener("mouseleave", function () { target.style.transform = ""; });
   });
 })();
+
+/* Escape closes the enlarged picture (case studies) */
+document.addEventListener("keydown", function (e) {
+  var modal = document.getElementById("imageModal");
+  if (e.key === "Escape" && modal) modal.classList.remove("show");
+});
 
 /* Reading progress line (case studies) */
 (function () {
