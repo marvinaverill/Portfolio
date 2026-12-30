@@ -127,6 +127,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   background: var(--accent);
 }
 
+/* A title with no small label above it needs no extra space on top */
+.page-title:first-child,
+.section-title:first-child,
+.about-hey:first-child,
+.footer-cta:first-child { margin-top: 0; }
+
 /* ---------- Nav ---------- */
 .nav {
   position: sticky;
@@ -503,12 +509,12 @@ a:focus-visible .roll::after { transform: translateY(-100%); }
   opacity: 0;
   transform: scale(1.07);
 }
-.tile-slides img:nth-child(1) { --pos: 70% 50%; }
+.tile-slides img:nth-child(1) { --pos: 70% 20%; }
 .tile-slides img:nth-child(2) { --pos: 50% 20%; }
-.tile-slides img:nth-child(3) { --pos: 50% 20%; }
-.tile-slides img:nth-child(4) { --pos: 50% 10%; }
-.tile-slides img:nth-child(5) { --pos: 50% 35%; }
-.tile-slides img:nth-child(6) { --pos: 88% 30%; }
+.tile-slides img:nth-child(3) { --pos: 68% 20%; }
+.tile-slides img:nth-child(4) { --pos: 70% 20%; }
+.tile-slides img:nth-child(5) { --pos: 46% 20%; }
+.tile-slides img:nth-child(6) { --pos: 50% 20%; }
 .tile-slides img.was-on { opacity: 1; transform: none; z-index: 1; }
 .tile-slides img.is-on {
   opacity: 1;

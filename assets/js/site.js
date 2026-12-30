@@ -168,7 +168,7 @@
     tick();
     setInterval(tick, 15000);
   }
-  doc.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  doc.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = Math.max(2027, new Date().getFullYear()); });
 
   /* ---------- Share (copy link) ---------- */
   var toast = doc.getElementById("toast");
