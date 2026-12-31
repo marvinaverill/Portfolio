@@ -316,6 +316,45 @@
 .case-pro-decision-card:hover { transform: translateY(-3px); border-color: var(--line-2); }
 .case-pro-decision-card strong { font-family: var(--f-display); font-weight: 400; font-size: 24px; line-height: 1.1; letter-spacing: -0.01em; color: var(--ink); }
 
+/* ---------- Key decision: the option left behind, and the one chosen ---------- */
+.case-pro-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.case-pro-choice-card { display: flex; flex-direction: column; gap: 8px; padding: 20px; border: 1px dashed var(--line-2); border-radius: var(--r-md); font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+.case-pro-choice-card span, .case-pro-narrow > p { text-wrap: pretty; }
+.case-pro-choice-card.is-chosen { border: 1px solid var(--accent); background: var(--surface); }
+.case-pro-choice-card em { font-style: normal; font-size: 14px; font-weight: 600; color: var(--muted); }
+.case-pro-choice-card.is-chosen em { color: var(--accent); }
+.case-pro-choice-card strong { font-family: var(--f-display); font-size: 26px; line-height: 1.1; letter-spacing: -0.01em; color: var(--ink); }
+@media (max-width: 640px) { .case-pro-choice { grid-template-columns: 1fr; } }
+
+/* Live note beside the project label. Remove it when a product closes. */
+.case-pro-live { display: inline-flex; align-items: center; gap: 6px; margin-left: 4px; padding: 4px 10px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.case-pro-live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #1f9d55; }
+a.case-pro-live:hover { border-color: var(--ink); }
+
+/* ---------- Impact & outcomes: real numbers, then what changed ---------- */
+.case-pro-section .case-pro-stats { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.case-pro-section .case-pro-stats li {
+  display: flex; flex-direction: column; gap: 24px;
+  margin: 0; padding: 20px;
+  border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface);
+  font-size: 15px; line-height: 1.45; color: var(--ink-2);
+}
+.case-pro-section .case-pro-stats li::before { content: none; }
+.case-pro-stats strong { font-family: var(--f-display); font-size: clamp(48px, 5vw, 68px); line-height: 0.9; letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; }
+.case-pro-stats small { font-size: 0.45em; letter-spacing: -0.01em; color: var(--muted); }
+.case-pro-stats span { text-wrap: balance; }
+.case-pro-section .case-pro-impact { margin: 14px 0 0; }
+.case-pro-impact > div { display: grid; grid-template-columns: 200px 1fr; gap: 6px 32px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.case-pro-impact dt { font-size: 16px; font-weight: 600; line-height: 1.6; color: var(--ink); }
+.case-pro-impact dd { margin: 0; font-size: 16px; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
+.case-pro-impact > div:last-child { border-bottom: 0; }
+@media (max-width: 640px) {
+  .case-pro-section .case-pro-stats { grid-template-columns: 1fr; }
+  .case-pro-section .case-pro-stats li { flex-direction: row; align-items: center; gap: 16px; padding: 16px 18px; }
+  .case-pro-stats strong { flex: 0 0 104px; font-size: 48px; }
+  .case-pro-impact > div { grid-template-columns: 1fr; }
+}
+
 /* ---------- Takeaway ---------- */
 .case-pro-takeaway {
   position: relative;
@@ -535,7 +574,7 @@
 .case-pro-title, .case-pro-short h2, .case-pro-section > h2,
 .case-pro-section > h2 + .case-pro-narrow > p:first-child:not(:has(+ ul)):not(.case-pro-callout),
 .case-pro-section > h2 + .case-pro-narrow > p:first-child:not(:has(+ ul)):not(.case-pro-callout) strong,
-.case-pro-callout, .case-pro-competitor-card h3, .case-pro-decision-card strong,
+.case-pro-callout, .case-pro-competitor-card h3, .case-pro-decision-card strong, .case-pro-stats strong, .case-pro-choice-card strong,
 .case-pro-takeaway-mark, .case-pro-takeaway .case-pro-takeaway-lead, .next-case-title,
 .case-pro-placeholder strong {
   font-weight: 400;
