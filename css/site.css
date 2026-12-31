@@ -18,6 +18,7 @@
   --shadow-lg: 0 30px 80px -24px rgba(17, 17, 16, 0.28);
 
   --f-display: "Instrument Serif", "Times New Roman", serif;
+  --display-stroke: 0.023em;
   --f-text: "Geist", "Inter", system-ui, -apple-system, sans-serif;
   --f-mono: var(--f-text);
 
@@ -132,6 +133,18 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .section-title:first-child,
 .about-hey:first-child,
 .footer-cta:first-child { margin-top: 0; }
+
+/* ---------- Display type ----------
+   Instrument Serif has one weight only. Every display title uses that weight
+   plus the same thin outline, so all of them look equally bold in any browser.
+   Change --display-stroke to make all of them thicker or thinner. */
+.serif, .roll::after, .menu-links a, .hero-title, .tile-title, .stat-num, .marquee-item,
+.section-title, .prow-title, .footer-cta, .page-title, .ccard-title, .about-hey,
+.fact strong, .award strong {
+  font-weight: 400;
+  -webkit-text-stroke: var(--display-stroke);
+}
+.menu-links .mono, .stat-num sup, .marquee-item::after, .badge-new { -webkit-text-stroke: 0; }
 
 /* ---------- Nav ---------- */
 .nav {
@@ -615,6 +628,7 @@ a:focus-visible .roll::after { transform: translateY(-100%); }
 .tile--ink .stat-label, .tile--ink .mono { color: color-mix(in srgb, var(--bg) 70%, transparent); }
 
 /* ---------- Marquee ---------- */
+.section-marquee { padding-top: clamp(56px, 6.7vw, 96px); padding-bottom: clamp(56px, 6.7vw, 96px); }
 .marquee {
   overflow: hidden;
   border-top: 1px solid var(--line);
@@ -1335,7 +1349,8 @@ a.tile--text:hover { transform: translateY(-3px); border-color: var(--line-2); }
   --f-ink: #f2f1ec;
 }
 .footer, .footer .footer-cta, .footer .footer-mail { color: #f2f1ec; }
-.footer .footer-cta em, .footer .mono { color: rgba(242,241,236,.55); }
+.footer .footer-cta em { color: #8d8c89; } /* solid, so the outline does not show through */
+.footer .mono { color: rgba(242,241,236,.55); }
 .footer .footer-mail { border-color: rgba(242,241,236,.25); }
 .footer .footer-bottom { border-color: rgba(242,241,236,.12); }
 .footer .social { background: rgba(242,241,236,.08); border-color: rgba(242,241,236,.14); }
@@ -1357,6 +1372,7 @@ a.tile--text:hover { transform: translateY(-3px); border-color: var(--line-2); }
   .tile--works .works-row { align-items: center; }
   .tile--text { min-height: 180px; }
 }
+@media (max-width: 720px) { .tile--works .works-row { align-items: stretch; } }
 
 /* About / Resume switch: the one control on the page */
 .about-switch { display: flex; justify-content: center; padding: clamp(24px, 3.5vw, 40px) 0 clamp(20px, 2.5vw, 28px); }

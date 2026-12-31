@@ -68,7 +68,7 @@
   margin: 2px 0 8px;
   color: var(--ink);
 }
-.case-pro-title a {
+.case-pro-lead a {
   color: inherit;
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -76,7 +76,7 @@
   text-decoration-color: var(--line-2);
   transition: text-decoration-color 0.3s var(--ease);
 }
-.case-pro-title a:hover { text-decoration-color: var(--accent); }
+.case-pro-lead a:hover { text-decoration-color: var(--accent); }
 .case-pro-lead {
   font-size: clamp(16px, 1.4vw, 18.5px);
   line-height: 1.6;
@@ -539,3 +539,15 @@
 }
 .case-pro-placeholder strong { font-family: var(--f-display); font-weight: 400; font-size: 26px; line-height: 1.1; color: var(--ink); }
 .case-pro-placeholder span:last-child { font-size: 14px; color: var(--muted); max-width: 280px; }
+
+/* Display type: same thickness as the rest of the site (see site.css) */
+.case-pro-title, .case-pro-short h2, .case-pro-section > h2,
+.case-pro-section > h2 + .case-pro-narrow > p:first-child:not(:has(+ ul)):not(.case-pro-callout),
+.case-pro-section > h2 + .case-pro-narrow > p:first-child:not(:has(+ ul)):not(.case-pro-callout) strong,
+.case-pro-callout, .case-pro-competitor-card h3, .case-pro-decision-card strong,
+.case-pro-takeaway-mark, .case-pro-takeaway .case-pro-takeaway-lead, .next-case-title,
+.case-pro-placeholder strong {
+  font-weight: 400;
+  -webkit-text-stroke: var(--display-stroke);
+}
+.case-pro-section > h2::before { -webkit-text-stroke: 0; }
