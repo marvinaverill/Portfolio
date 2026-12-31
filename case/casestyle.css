@@ -32,7 +32,6 @@
   flex-direction: column;
   gap: clamp(32px, 4vw, 48px);
   padding: clamp(28px, 4vw, 48px) 0 clamp(16px, 2vw, 24px);
-  counter-reset: section;
 }
 
 /* ---------- Intro ---------- */
@@ -136,7 +135,6 @@
 .case-pro-section {
   --label-w: 240px;
   --label-gap: clamp(32px, 4vw, 56px);
-  counter-increment: section;
   display: flow-root;
   padding-top: clamp(24px, 3vw, 32px);
   padding-left: calc(var(--label-w) + var(--label-gap));
@@ -155,15 +153,6 @@
   line-height: 1.05;
   letter-spacing: -0.02em;
   color: var(--ink);
-}
-.case-pro-section > h2::before {
-  content: counter(section, decimal-leading-zero);
-  display: block;
-  margin-bottom: 10px;
-  font-family: var(--f-mono);
-  font-size: 11.5px;
-  letter-spacing: 0.08em;
-  color: var(--accent);
 }
 .case-pro-section > *:not(h2) { margin-top: 20px; }
 .case-pro-section > h2 + * { margin-top: 0; }
@@ -194,6 +183,8 @@
   letter-spacing: -0.01em;
   color: var(--ink);
 }
+/* No single word left alone on the last line */
+.case-pro-section > h2 + .case-pro-narrow > p:first-child, .case-pro-callout, .case-pro-takeaway-lead { text-wrap: balance; }
 .case-pro-narrow > p:first-child:has(> strong:only-child) { font-family: var(--f-text); font-size: 16px; }
 
 /* "Responsible for:" style lead-ins before lists */
@@ -550,4 +541,3 @@
   font-weight: 400;
   -webkit-text-stroke: var(--display-stroke);
 }
-.case-pro-section > h2::before { -webkit-text-stroke: 0; }
